@@ -13,6 +13,23 @@ Static personal academic homepage for a `username.github.io` GitHub Pages reposi
 - `assets/sig2026teaser.pdf` - source teaser figure for the Gradient Domain Reconstruction project page
 - `assets/sig2026teaser.jpg` - optimized web preview rendered from the teaser PDF
 - `tests/validate-site.mjs` - content and privacy validation
+- `resume/chinese/` - Chinese resume LaTeX source and its portrait
+- `resume/english/` - English resume LaTeX source and its portrait
+
+## Resume Sources
+
+The Chinese and English resume sources are stored separately in `resume/chinese/`
+and `resume/english/`. Each directory contains `main.tex` and the `photo.jpg` it
+references. Both resumes use XeLaTeX.
+
+Edit the corresponding `main.tex` to update a resume, keeping `photo.jpg` alongside
+it. The homepage CV link points to the root-level `resume.pdf`; adding or editing
+these sources does not automatically rebuild or replace that PDF. The compiled
+Chinese resume is stored at `resume/chinese/resume.pdf`.
+
+To rebuild, run `xelatex -interaction=nonstopmode -halt-on-error main.tex` twice
+inside each language directory. Copy the English `main.pdf` to the root-level
+`resume.pdf`, and the Chinese `main.pdf` to `resume/chinese/resume.pdf`.
 
 ## Edit Content
 

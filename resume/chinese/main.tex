@@ -1,0 +1,339 @@
+%-------------------------
+% Hogwarts-themed Resume in LaTeX
+% Author: Adapted by Grok
+% Based off of: https://github.com/sb2nov/resume
+% License: MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{amssymb}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont{SimSun}[AutoFakeBold=2.5, ItalicFont=KaiTi]
+}{}
+\usepackage{graphicx}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{4.08003pt} % Fix fancyhdr warning
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Compile with XeLaTeX, which provides Unicode text mapping natively.
+
+%-------------------------
+% Custom commands
+\newcommand{\cofirst}{\textsuperscript{\raisebox{-0.30ex}{\scriptsize *}}}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\arrowlabel}{\raisebox{0.25ex}{\tiny$\blacktriangleright$}}
+\newcommand{\resumeSubSubHeadingListStartArrow}{%
+  \begin{itemize}[leftmargin=1.0em, labelsep=0.3em, label=\arrowlabel]
+}
+
+\newcommand{\resumeSubSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=11pt, rightmargin=-9pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\resumePublicationListStart}{\begin{itemize}[leftmargin=11pt]}
+\newcommand{\resumePublicationListEnd}{\end{itemize}\vspace{-10pt}}
+
+% For Heading
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubSubheading}[1]{
+    \vspace{-3pt} \item
+    \begin{tabular*}{0.97\textwidth}{l}
+      \small#1 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeEducationSubheading}[6]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1}, \textbf{#2} & \textit{\small#3} \\
+      \textit{\small#4} & {}\\
+      \textit{\small#5} & {}\\
+      \textit{\small#6} & {}\\
+    \end{tabular*}\vspace{-15pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-2pt} \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeAwardHeading}[2]{
+    \vspace{-2pt} \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textit{\small #2}\\
+    \end{tabular*}\vspace{-15pt}
+}
+
+% For Item List
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+% For Publication List
+\newcommand{\resumePublicationItem}[1]{
+  \item\small{
+    {#1 \vspace{-7pt}}
+  }
+}
+\renewcommand{\resumePublicationItem}[3]{%
+  \item
+  \parbox[t]{\linewidth}{%
+    {\small #1}\par                 % 标题
+    {\small #2}\par                 % 作者
+    {\small\textit{#3}}             % 发表地点
+  }\vspace{-1pt}%
+}
+
+\begin{document}
+%----------HEADING----------
+\begin{center}
+\begin{tabular}{p{0.65\textwidth} p{0.3\textwidth}}
+    \begin{minipage}[t]{0.65\textwidth}
+        {\Huge \scshape 吴佳启} \\
+        \vspace{2pt}
+        \small
+        \faPhone\ (+86) 18011470813 \\
+        \href{mailto:wujiaqi22@mails.tsinghua.edu.cn}{\faEnvelope\ \underline{wujiaqi22@mails.tsinghua.edu.cn}} \\
+        \faWeixin\ WeChat: 18011470813
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.3\textwidth}
+        \raggedleft
+        \begin{tabular}[c]{@{}c@{}}
+            \includegraphics[width=3cm]{photo.jpg}
+        \end{tabular}
+    \end{minipage}
+\end{tabular}
+\end{center}
+\vspace{-8pt}
+%-----------EDUCATION-----------
+\section{教育经历}
+  \resumeSubHeadingListStart
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \multicolumn{2}{l}{\textbf{清华大学，计算机科学与技术系}} \\[3pt]
+      \textit{\small 博士（直博一年级）} & \textit{\small 2026年08月 - 至今} \\[3pt]
+      \textit{\small 本科} & \textit{\small 2022年09月 - 2026年} \\
+      \multicolumn{2}{l}{\textit{\small 平均绩点：3.98/4.0，累计获得104学分A即以上}} \\
+      \multicolumn{2}{l}{\textit{\small 年级排名：3/201}} \\
+    \end{tabular*}\vspace{-15pt}
+  \resumeSubHeadingListEnd
+\vspace{12pt}
+%-----------Research Interests-----------
+\section{研究兴趣}
+\small 计算机图形学，计算机视觉，渲染技术
+
+%-----------PUBLICATION-----------
+\section{学术成果}
+  \resumePublicationListStart
+
+    \resumePublicationItem
+      {Gradient Domain Reconstruction for Monte Carlo PDE Solvers}
+      {\textbf{Jiaqi Wu}, Xuejun Hu, Shuang Zhao, Kun xu}
+      {ACM Transactions on Graphics(SIGGRAPH 2026)\newline
+       \textnormal{\textbf{SIGGRAPH 2026 Best Paper Honorable Mention}}}
+    \resumePublicationItem
+      {Generalized Spherical Harmonics Products using Spherical Grids}
+      {Di An, \textbf{Jiaqi Wu}, Bowen Xu, Lingqi Yan, Kun xu}
+      {ACM Transactions on Graphics(SIGGRAPH 2026)}
+    \resumePublicationItem
+      {Adding Regional Control for Continuous Remeshing via Attention Flows}
+      {\textbf{Jiaqi Wu}, Kun xu}
+      {SIGGRAPH 2025 Poster}
+    \resumePublicationItem
+      {SkinRig: Skinning-Prior-Guided Skeleton Binding for Human Meshes}
+      {\textbf{Jiaqi Wu}*, Wanxi Dong*, Yixin Jin, Kun xu}
+      {CVM 2026 Short Communication}
+      %  {Spherical Harmonics Products using Spherical Grids}
+      % {\textbf{Jiaqi Wu}, Kun xu}
+      % {SIGGRAPH 2025 Poster}
+  \resumePublicationListEnd
+
+% %-----------RESEARCH EXPERIENCE-----------
+% \section{科研科创}
+%     \resumeSubHeadingListStart
+%         \resumeSubheading{第五届计图人工智能挑战赛}{北京，中国}{队长身份（第一作者）}{2025年05月 - 至今}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small 人体骨骼生成赛题}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{以队长身份参与，获A榜B榜双第一，获一等奖，受CVMJ short communication邀稿，相关成果拟投稿国际顶级期刊/会议。}
+%                 \resumeItem{通过PCT网络提取特征，训练解码器回归每个顶点的蒙皮权重，生成稳定的权重场。}
+%                 \resumeItem{首次将预测的蒙皮权重作为条件输入关节位置预测头，提升了在有限训练数据下的鲁棒性和泛化能力。}
+%             \resumeItemListEnd
+        
+%         \resumeSubheading{北京本科生启研计划}{北京，中国}{项目负责人}{2025年05月 - 至今}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small 基于无网格蒙特卡洛与样本复用的PDE高效求解框架}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{立项并获得最高资助额度，开发基于无网格蒙特卡洛与样本复用的高效PDE求解框架。}
+%                 \resumeItem{优化算法以提升偏微分方程求解效率，适用于复杂物理模拟场景。}
+%             \resumeItemListEnd
+        
+%         \resumeSubheading{腾讯星火计划超新星项目}{中国}{第一作者}{2024年04月 - 2025年06月}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small Adding Regional Control for Continuous Remeshing via Attention Flows}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{以第一作者身份中稿SIGGRAPH Poster，申请专利一则在投。}
+%                 \resumeItem{开发基于注意力流的连续重网格化区域控制方法，\textbf{\small 参与第43届清华大学挑战杯，获信息技术赛道三等奖。}}
+%             \resumeItemListEnd
+
+%         \resumeSubheading{华为鸿蒙管线AI渲染项目}{中国}{开发成员}{2024年08月 - 2025年06月}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small AI预测间接光照加速渲染}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{参与数据集处理、端侧运行及原理改进，利用AI预测间接光照以加速渲染过程。}
+%                 \resumeItem{优化渲染管线，提升实时渲染性能。}
+%             \resumeItemListEnd
+%     \resumeSubHeadingListEnd
+
+%-----------Academic Contests-----------
+\section{实习经历}
+\resumeSubHeadingListStart
+    \resumeSubheading
+    {Meshy AI}
+    {中国}
+    {研究实习生}
+    {2026年05月 - 至今}
+    \resumeItemListStart
+        \resumeItem{研究3D物体的UV生成方法。}
+    \resumeItemListEnd
+    \resumeSubheading
+    {华为}
+    {北京，中国}
+    {实习员工}
+    {2025年06月 - 2025年08月}
+    \resumeItemListStart
+        \resumeItem{研究稀疏体视素光栅化以及与3d Gauss的对比}
+    \resumeItemListEnd
+    \resumeSubheading
+    {腾讯}
+    {北京，中国}
+    {IEG 实习员工}
+    {2024年06月 - 2024年10月}
+    \resumeItemListStart
+        \resumeItem{开发基于注意力流的连续重网格化区域控制方法}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+
+%-----------Scholarship and Membership-----------
+\section{奖学金与荣誉}
+\resumeSubHeadingListStart
+    \resumeAwardHeading{国家奖学金}{2025年09月}
+    \resumeAwardHeading{国家奖学金}{2024年09月}
+    \resumeAwardHeading{唐仲英德育奖学金}{2024年05月}
+    \resumeAwardHeading{清华大学综合奖学金：清华之友——中国石油奖学金}{2023年09月}
+    \resumeAwardHeading{唐仲英德育奖学金}{2023年06月}
+\resumeSubHeadingListEnd
+\vspace{12pt}
+% %-----------Academic Activities-----------
+% \section{学术活动与社会工作}
+% \resumeSubHeadingListStart
+%     \resumeAwardHeading{清华大学计算机系体协}{2023年05月 - 至今}
+%     \resumeAwardHeading{清华大学唐仲英爱心社}{2023年05月 - 至今}
+%     \resumeAwardHeading{清华大学计算机系科协智能体部}{2023年05月 - 至今}
+%     \resumeAwardHeading{清华大学计26学委}{2022年09月 - 2024年06月}
+%     \resumeAwardHeading{Program Buddy参与者}{2023年09月 - 2024年01月}
+%     \resumeAwardHeading{家国计智慧教育暑期实践}{2023年07月 - 2023年08月}
+%     \resumeAwardHeading{清华大学计算机系中长跑系队}{2022年09月 - 2023年06月}
+%     \resumeAwardHeading{班级文化最佳支部、甲团}{2023年05月}
+%     \resumeAwardHeading{清华大学视窗计划成员}{2023年04月}
+%     \resumeAwardHeading{清华大学清年爱劳动}{2023年03月}
+%     \resumeAwardHeading{清华大学乒乓球协会骨干}{2022年09月 - 2023年06月}
+% \resumeSubHeadingListEnd
+% \vspace{12pt}
+% %-----------Sports and Arts-----------
+% \section{文艺与体育}
+% \resumeSubHeadingListStart
+%     \resumeAwardHeading{大酒井杯冠军}{2022年09月 - 2024年06月}
+%     \resumeAwardHeading{马约翰杯20*60迎面接力排名第三}{2023年05月、2024年05月}
+%     \resumeAwardHeading{清华大学计算机系新生魔鬼训练营教练}{2023年09月、2024年09月}
+%     \resumeAwardHeading{钟士模杯排名第一}{2024年04月、2025年04月}
+%     \resumeAwardHeading{乒羽紫冬杯男单男双比赛}{2023年03月、2024年03月}
+%     \resumeAwardHeading{清华大学万米接力排名第一}{2023年03月}
+%     \resumeAwardHeading{129合唱}{2023年12月}
+%     \resumeAwardHeading{清华大学Ninetune学生节活动参与者}{2023年12月}
+%     \resumeAwardHeading{清华大学烽烟四起四系运动会排名第一}{2023年04月}
+%     \resumeAwardHeading{清华大学新生运动会拔河排名第一}{2022年09月}
+% \resumeSubHeadingListEnd
+% \vspace{12pt}
+% \section{入职相关}
+% \paragraph*{}可于2026年2月入职，可实习3至4个月，工作地点北京。
+
+\end{document}

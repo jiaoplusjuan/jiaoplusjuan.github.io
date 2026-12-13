@@ -4,10 +4,10 @@ window.siteData = {
   profile: {
     kicker: "Academic Homepage",
     name: "Jiaqi Wu",
-    title: "Senior Undergraduate, Department of Computer Science and Technology, Tsinghua University",
+    title: "First-year PhD Student, Department of Computer Science and Technology, Tsinghua University",
     portrait: "assets/profile.jpg",
     intro:
-      "I am an undergraduate student in the Department of Computer Science and Technology at Tsinghua University. I will join [Prof. Kun Xu](https://cg.cs.tsinghua.edu.cn/people/~kun/)'s group as a PhD student. My research interests include Computer Graphics and Computer Vision, with a particular focus on Monte Carlo PDE solvers.",
+      "I am a first-year PhD student in the Department of Computer Science and Technology at Tsinghua University, where I entered the direct-entry PhD program in August 2026. I am advised by [Prof. Kun Xu](https://cg.cs.tsinghua.edu.cn/people/~kun/). My research interests include Computer Graphics and Computer Vision, with a particular focus on Monte Carlo PDE solvers.",
     links: [
       { label: "Email", href: "mailto:wujiaqi22@mails.tsinghua.edu.cn" },
       { label: "GitHub", href: "https://github.com/jiaoplusjuan" },
@@ -25,7 +25,7 @@ window.siteData = {
         { name: "Kun Xu", href: "https://cg.cs.tsinghua.edu.cn/people/~kun/" },
       ],
       venue: "ACM Transactions on Graphics (SIGGRAPH 2026)",
-      venueNote: "SIGGRAPH 2026 Technical Papers Honorable Mention Award",
+      venueNote: "SIGGRAPH 2026 Best Paper Honorable Mention",
       image: "assets/sig2026wu.jpg",
       links: [
         { label: "Project", href: "GDMCPDE.html" },
@@ -81,10 +81,10 @@ window.siteData = {
   experience: {
     title: "Research Experience",
     items: [
-      // {
-      //   date: "May. 2026 – current",
-      //   text: "Research Intern, meshy.",
-      // },
+      {
+        date: "May 2026 – Present",
+        text: "Research Intern, Meshy AI, working on UV generation for 3D objects.",
+      },
       {
         date: "Jun. 2025 – Aug. 2025",
         text: "Research Intern, Huawei, focus on sparse volumetric voxel rasterization and 3D Gaussian Splatting.",

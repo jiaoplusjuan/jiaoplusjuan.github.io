@@ -1,8 +1,9 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const indexPath = join(root, "index.html");
 const sitemapPath = join(root, "sitemap.xml");
 const robotsPath = join(root, "robots.txt");

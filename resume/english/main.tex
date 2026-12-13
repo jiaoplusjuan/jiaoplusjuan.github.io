@@ -1,0 +1,321 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{4.08003pt} % Fix fancyhdr warning
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Compile with XeLaTeX, which provides Unicode text mapping natively.
+
+%-------------------------
+% Custom commands
+\newcommand{\cofirst}{\textsuperscript{\raisebox{-0.30ex}{\scriptsize *}}}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\arrowlabel}{\raisebox{0.25ex}{\tiny$\blacktriangleright$}}
+\newcommand{\resumeSubSubHeadingListStartArrow}{%
+  \begin{itemize}[leftmargin=1.0em, labelsep=0.3em, label=\arrowlabel]
+}
+
+\newcommand{\resumeSubSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=11pt, rightmargin=-9pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\resumePublicationListStart}{\begin{itemize}[leftmargin=11pt]}
+\newcommand{\resumePublicationListEnd}{\end{itemize}\vspace{-10pt}}
+
+% For Heading
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeSubSubheading}[1]{
+    \vspace{-3pt} \item
+    \begin{tabular*}{0.97\textwidth}{l}
+      \small#1 \\
+    \end{tabular*}\vspace{-7pt}
+}
+\newcommand{\resumeEducationSubheading}[6]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1}, \textbf{#2} & \textit{\small#3} \\
+      \textit{\small#4} & {}\\
+      \textit{\small#5} & {}\\
+      \textit{\small#6} & {}\\
+    \end{tabular*}\vspace{-15pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-2pt} \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeAwardHeading}[2]{
+    \vspace{-2pt} \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textit{\small #2}\\
+    \end{tabular*}\vspace{-15pt}
+}
+
+% For Item List
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+% For Publication List
+\newcommand{\resumePublicationItem}[1]{
+  \item\small{
+    {#1 \vspace{-7pt}}
+  }
+}
+\renewcommand{\resumePublicationItem}[3]{%
+  \item
+  \parbox[t]{\linewidth}{%
+    {\small #1}\par                 % 标题
+    {\small #2}\par                 % 作者
+    {\small\textit{#3}}             % 发表地点
+  }\vspace{-1pt}%
+}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+\begin{tabular}{p{0.65\textwidth} p{0.3\textwidth}}
+    \begin{minipage}[t]{0.65\textwidth}
+        {\Huge \scshape Jiaqi Wu} \\
+        \vspace{2pt}
+        \small
+        \faPhone\ (+86) 18011470813 \\
+        \href{mailto:wujiaqi22@mails.tsinghua.edu.cn}{\faEnvelope\ \underline{wujiaqi22@mails.tsinghua.edu.cn}} \\
+        \faWeixin\ WeChat: 18011470813
+    \end{minipage}
+    &
+    \begin{minipage}[t]{0.3\textwidth}
+        \raggedleft
+        \begin{tabular}[c]{@{}c@{}}
+            \includegraphics[width=3cm]{photo.jpg}
+        \end{tabular}
+    \end{minipage}
+\end{tabular}
+\end{center}
+\vspace{-8pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \multicolumn{2}{l}{\textbf{Tsinghua University, Department of Computer Science and Technology}} \\[3pt]
+      \textit{\small PhD (Direct Entry), First Year} & \textit{\small Aug. 2026 -- Present} \\[3pt]
+      \textit{\small Bachelor's Degree} & \textit{\small Sep. 2022 -- 2026} \\
+      \multicolumn{2}{l}{\textit{\small GPA: 3.98/4.0; 104 credits with grades of A or above}} \\
+      \multicolumn{2}{l}{\textit{\small Ranking: 3/201}} \\
+    \end{tabular*}\vspace{-15pt}
+  \resumeSubHeadingListEnd
+\vspace{12pt}
+
+%-----------Research Interests-----------
+\section{Research Interests}
+\small Computer Graphics, Computer Vision, Rendering Techniques
+
+%-----------PUBLICATION-----------
+\section{Publications}
+  \resumePublicationListStart
+
+    \resumePublicationItem
+      {Gradient Domain Reconstruction for Monte Carlo PDE Solvers}
+      {\textbf{Jiaqi Wu}, Xuejun Hu, Shuang Zhao, Kun Xu}
+      {ACM Transactions on Graphics (SIGGRAPH 2026)\newline
+       \textnormal{\textbf{SIGGRAPH 2026 Best Paper Honorable Mention}}}
+
+    \resumePublicationItem
+      {Generalized Spherical Harmonics Products using Spherical Grids}
+      {Di An, \textbf{Jiaqi Wu}, Bowen Xu, Lingqi Yan, Kun Xu}
+      {ACM Transactions on Graphics (SIGGRAPH 2026)}
+
+    \resumePublicationItem
+      {Adding Regional Control for Continuous Remeshing via Attention Flows}
+      {\textbf{Jiaqi Wu}, Kun Xu}
+      {SIGGRAPH 2025 Poster}
+
+    \resumePublicationItem
+      {SkinRig: Skinning-Prior-Guided Skeleton Binding for Human Meshes}
+      {\textbf{Jiaqi Wu}*, Wanxi Dong*, Yixin Jin, Kun Xu}
+      {CVM 2026 Short Communication}
+
+  \resumePublicationListEnd
+
+%-----------RESEARCH EXPERIENCE-----------
+\section{Research Experience}
+    \resumeSubHeadingListStart
+
+        \resumeSubheading
+        {The 5th Jittor AI Algorithm Challenge}
+        {Beijing, China}
+        {Team Leader and First Author}
+        {May 2025 -- Present}
+            \resumeSubSubHeadingListStartArrow
+                \item \textbf{\small Human Skeleton Generation Track}
+            \resumeSubHeadingListEnd
+            \vspace{-13pt}
+            \resumeItemListStart
+                \resumeItem{Led the team and ranked first on both the public and private leaderboards; received the First Prize and was invited to submit a CVMJ Short Communication. The related work is being prepared for submission to a top international journal or conference.}
+                \resumeItem{Extracted features using a PCT network and trained a decoder to regress skinning weights for each vertex, producing stable weight fields.}
+                \resumeItem{First introduced predicted skinning weights as conditional input to the joint-position prediction head, improving robustness and generalization under limited training data.}
+            \resumeItemListEnd
+        
+        \resumeSubheading
+        {Beijing Undergraduate Research Program}
+        {Beijing, China}
+        {Project Leader}
+        {May 2025 -- Present}
+            \resumeSubSubHeadingListStartArrow
+                \item \textbf{\small Efficient PDE Solving Framework Based on Grid-free Monte Carlo and Sample Reuse}
+            \resumeSubHeadingListEnd
+            \vspace{-13pt}
+            \resumeItemListStart
+                \resumeItem{Initiated the project and received the highest level of funding; developed an efficient PDE solving framework based on grid-free Monte Carlo methods and sample reuse.}
+                \resumeItem{Optimized algorithms to improve the efficiency of partial differential equation solvers for complex physical simulation scenarios.}
+            \resumeItemListEnd
+        
+        \newpage
+        \resumeSubheading
+        {Tencent Spark Program -- Supernova Project}
+        {China}
+        {First Author}
+        {Apr. 2024 -- Jun. 2025}
+            \resumeSubSubHeadingListStartArrow
+                \item \textbf{\small Adding Regional Control for Continuous Remeshing via Attention Flows}
+            \resumeSubHeadingListEnd
+            \vspace{-13pt}
+            \resumeItemListStart
+                \resumeItem{Published the work as a SIGGRAPH Poster as the first author; filed one related patent application.}
+                \resumeItem{Developed an attention-flow-based method for regional control in continuous remeshing; \textbf{\small won the Third Prize in the Information Technology Track of the 43rd Tsinghua Challenge Cup.}}
+            \resumeItemListEnd
+
+        \resumeSubheading
+        {Huawei HarmonyOS Pipeline AI Rendering Project}
+        {China}
+        {Developer}
+        {Aug. 2024 -- Jun. 2025}
+            \resumeSubSubHeadingListStartArrow
+                \item \textbf{\small Accelerated Rendering via AI-based Indirect Illumination Prediction}
+            \resumeSubHeadingListEnd
+            \vspace{-13pt}
+            \resumeItemListStart
+                \resumeItem{Participated in dataset processing, on-device deployment, and methodological improvement; used AI models to predict indirect illumination for accelerated rendering.}
+                \resumeItem{Optimized the rendering pipeline to improve real-time rendering performance.}
+            \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------INTERNSHIP EXPERIENCE-----------
+\section{Internship Experience}
+\resumeSubHeadingListStart
+
+    \resumeSubheading
+    {Meshy AI}
+    {China}
+    {Research Intern}
+    {May 2026 -- Present}
+    \resumeItemListStart
+        \resumeItem{Researching UV generation for 3D objects.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+    {Huawei}
+    {Beijing, China}
+    {Research Intern}
+    {Jun. 2025 -- Aug. 2025}
+    \resumeItemListStart
+        \resumeItem{Studied sparse volumetric voxel rasterization and compared it with 3D Gaussian Splatting.}
+    \resumeItemListEnd
+
+    \resumeSubheading
+    {Tencent}
+    {Beijing, China}
+    {Research Intern, IEG}
+    {Jun. 2024 -- Oct. 2024}
+    \resumeItemListStart
+        \resumeItem{Developed an attention-flow-based method for regional control in continuous remeshing.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------Scholarship and Membership-----------
+\section{Scholarships and Honors}
+\resumeSubHeadingListStart
+    \resumeAwardHeading{National Scholarship}{Sep. 2025}
+    \resumeAwardHeading{National Scholarship}{Sep. 2024}
+    \resumeAwardHeading{Tang Zhongying Moral Education Scholarship}{May 2024}
+    \resumeAwardHeading{Tsinghua University Comprehensive Scholarship: Friends of Tsinghua -- PetroChina Scholarship}{Sep. 2023}
+    \resumeAwardHeading{Tang Zhongying Moral Education Scholarship}{Jun. 2023}
+\resumeSubHeadingListEnd
+\vspace{12pt}
+
+\end{document}

@@ -1,2 +1,6 @@
 .DS_Store
 _resume_pages/
+resume/**/main.aux
+resume/**/main.log
+resume/**/main.out
+resume/**/main.pdf
