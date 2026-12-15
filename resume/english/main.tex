@@ -132,13 +132,12 @@
     {#1 \vspace{-7pt}}
   }
 }
-\renewcommand{\resumePublicationItem}[3]{%
+\renewcommand{\resumePublicationItem}[4]{%
   \item
   \parbox[t]{\linewidth}{%
-    {\small #1}\par                 % 标题
-    {\small #2}\par                 % 作者
-    {\small\textit{#3}}             % 发表地点
-  }\vspace{-1pt}%
+    {\small \textbf{#1} \hfill \textit{#3}}\par   % 标题 + 发表地点
+    {\small #2 \enspace{\textbar}\enspace #4}%      % 作者 + 简介
+  }\vspace{-2pt}%
 }
 
 \begin{document}
@@ -172,16 +171,14 @@
     \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
       \multicolumn{2}{l}{\textbf{Tsinghua University, Department of Computer Science and Technology}} \\[3pt]
       \textit{\small PhD (Direct Entry), First Year} & \textit{\small Aug. 2026 -- Present} \\[3pt]
-      \textit{\small Bachelor's Degree} & \textit{\small Sep. 2022 -- 2026} \\
-      \multicolumn{2}{l}{\textit{\small GPA: 3.98/4.0; 104 credits with grades of A or above}} \\
-      \multicolumn{2}{l}{\textit{\small Ranking: 3/201}} \\
+      \textit{\small Bachelor's Degree} \quad {\small GPA: 3.98/4.0 \quad Ranking: 3/201 \quad 104 credits with grades of A or above} & \textit{\small Sep. 2022 -- 2026} \\
     \end{tabular*}\vspace{-15pt}
   \resumeSubHeadingListEnd
-\vspace{12pt}
+\vspace{2pt}
 
 %-----------Research Interests-----------
 \section{Research Interests}
-\small Computer Graphics, Computer Vision, Rendering Techniques
+\small Computer Graphics, Computer Vision, Rendering Techniques, Agentic Graphics
 
 %-----------PUBLICATION-----------
 \section{Publications}
@@ -190,89 +187,90 @@
     \resumePublicationItem
       {Gradient Domain Reconstruction for Monte Carlo PDE Solvers}
       {\textbf{Jiaqi Wu}, Xuejun Hu, Shuang Zhao, Kun Xu}
-      {ACM Transactions on Graphics (SIGGRAPH 2026)\newline
-       \textnormal{\textbf{SIGGRAPH 2026 Best Paper Honorable Mention}}}
-
+      {ACM TOG (SIGGRAPH 2026)}
+      {Gradient-domain MC PDE solver. \hfill \textbf{Best Paper Honorable Mention}}
     \resumePublicationItem
       {Generalized Spherical Harmonics Products using Spherical Grids}
       {Di An, \textbf{Jiaqi Wu}, Bowen Xu, Lingqi Yan, Kun Xu}
-      {ACM Transactions on Graphics (SIGGRAPH 2026)}
-
+      {ACM TOG (SIGGRAPH 2026)}
+      {Fast SH products with arbitrary input orders via spherical grids.}
     \resumePublicationItem
       {Adding Regional Control for Continuous Remeshing via Attention Flows}
       {\textbf{Jiaqi Wu}, Kun Xu}
       {SIGGRAPH 2025 Poster}
-
+      {Attention-flow-based regional control for continuous remeshing.}
     \resumePublicationItem
       {SkinRig: Skinning-Prior-Guided Skeleton Binding for Human Meshes}
       {\textbf{Jiaqi Wu}*, Wanxi Dong*, Yixin Jin, Kun Xu}
       {CVM 2026 Short Communication}
+      {Skeleton binding guided by predicted skinning weights.}
+    \item {\small \textbf{Patents:} 3 patents pending in computer graphics.}
 
   \resumePublicationListEnd
 
 %-----------RESEARCH EXPERIENCE-----------
-\section{Research Experience}
-    \resumeSubHeadingListStart
+% \section{Research Experience}
+%     \resumeSubHeadingListStart
 
-        \resumeSubheading
-        {The 5th Jittor AI Algorithm Challenge}
-        {Beijing, China}
-        {Team Leader and First Author}
-        {May 2025 -- Present}
-            \resumeSubSubHeadingListStartArrow
-                \item \textbf{\small Human Skeleton Generation Track}
-            \resumeSubHeadingListEnd
-            \vspace{-13pt}
-            \resumeItemListStart
-                \resumeItem{Led the team and ranked first on both the public and private leaderboards; received the First Prize and was invited to submit a CVMJ Short Communication. The related work is being prepared for submission to a top international journal or conference.}
-                \resumeItem{Extracted features using a PCT network and trained a decoder to regress skinning weights for each vertex, producing stable weight fields.}
-                \resumeItem{First introduced predicted skinning weights as conditional input to the joint-position prediction head, improving robustness and generalization under limited training data.}
-            \resumeItemListEnd
+%         \resumeSubheading
+%         {The 5th Jittor AI Algorithm Challenge}
+%         {Beijing, China}
+%         {Team Leader and First Author}
+%         {May 2025 -- Present}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small Human Skeleton Generation Track}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{Led the team and ranked first on both the public and private leaderboards; received the First Prize and was invited to submit a CVMJ Short Communication. The related work is being prepared for submission to a top international journal or conference.}
+%                 \resumeItem{Extracted features using a PCT network and trained a decoder to regress skinning weights for each vertex, producing stable weight fields.}
+%                 \resumeItem{First introduced predicted skinning weights as conditional input to the joint-position prediction head, improving robustness and generalization under limited training data.}
+%             \resumeItemListEnd
         
-        \resumeSubheading
-        {Beijing Undergraduate Research Program}
-        {Beijing, China}
-        {Project Leader}
-        {May 2025 -- Present}
-            \resumeSubSubHeadingListStartArrow
-                \item \textbf{\small Efficient PDE Solving Framework Based on Grid-free Monte Carlo and Sample Reuse}
-            \resumeSubHeadingListEnd
-            \vspace{-13pt}
-            \resumeItemListStart
-                \resumeItem{Initiated the project and received the highest level of funding; developed an efficient PDE solving framework based on grid-free Monte Carlo methods and sample reuse.}
-                \resumeItem{Optimized algorithms to improve the efficiency of partial differential equation solvers for complex physical simulation scenarios.}
-            \resumeItemListEnd
+%         \resumeSubheading
+%         {Beijing Undergraduate Research Program}
+%         {Beijing, China}
+%         {Project Leader}
+%         {May 2025 -- Present}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small Efficient PDE Solving Framework Based on Grid-free Monte Carlo and Sample Reuse}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{Initiated the project and received the highest level of funding; developed an efficient PDE solving framework based on grid-free Monte Carlo methods and sample reuse.}
+%                 \resumeItem{Optimized algorithms to improve the efficiency of partial differential equation solvers for complex physical simulation scenarios.}
+%             \resumeItemListEnd
         
-        \newpage
-        \resumeSubheading
-        {Tencent Spark Program -- Supernova Project}
-        {China}
-        {First Author}
-        {Apr. 2024 -- Jun. 2025}
-            \resumeSubSubHeadingListStartArrow
-                \item \textbf{\small Adding Regional Control for Continuous Remeshing via Attention Flows}
-            \resumeSubHeadingListEnd
-            \vspace{-13pt}
-            \resumeItemListStart
-                \resumeItem{Published the work as a SIGGRAPH Poster as the first author; filed one related patent application.}
-                \resumeItem{Developed an attention-flow-based method for regional control in continuous remeshing; \textbf{\small won the Third Prize in the Information Technology Track of the 43rd Tsinghua Challenge Cup.}}
-            \resumeItemListEnd
+%         \newpage
+%         \resumeSubheading
+%         {Tencent Spark Program -- Supernova Project}
+%         {China}
+%         {First Author}
+%         {Apr. 2024 -- Jun. 2025}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small Adding Regional Control for Continuous Remeshing via Attention Flows}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{Published the work as a SIGGRAPH Poster as the first author; filed one related patent application.}
+%                 \resumeItem{Developed an attention-flow-based method for regional control in continuous remeshing; \textbf{\small won the Third Prize in the Information Technology Track of the 43rd Tsinghua Challenge Cup.}}
+%             \resumeItemListEnd
 
-        \resumeSubheading
-        {Huawei HarmonyOS Pipeline AI Rendering Project}
-        {China}
-        {Developer}
-        {Aug. 2024 -- Jun. 2025}
-            \resumeSubSubHeadingListStartArrow
-                \item \textbf{\small Accelerated Rendering via AI-based Indirect Illumination Prediction}
-            \resumeSubHeadingListEnd
-            \vspace{-13pt}
-            \resumeItemListStart
-                \resumeItem{Participated in dataset processing, on-device deployment, and methodological improvement; used AI models to predict indirect illumination for accelerated rendering.}
-                \resumeItem{Optimized the rendering pipeline to improve real-time rendering performance.}
-            \resumeItemListEnd
+%         \resumeSubheading
+%         {Huawei HarmonyOS Pipeline AI Rendering Project}
+%         {China}
+%         {Developer}
+%         {Aug. 2024 -- Jun. 2025}
+%             \resumeSubSubHeadingListStartArrow
+%                 \item \textbf{\small Accelerated Rendering via AI-based Indirect Illumination Prediction}
+%             \resumeSubHeadingListEnd
+%             \vspace{-13pt}
+%             \resumeItemListStart
+%                 \resumeItem{Participated in dataset processing, on-device deployment, and methodological improvement; used AI models to predict indirect illumination for accelerated rendering.}
+%                 \resumeItem{Optimized the rendering pipeline to improve real-time rendering performance.}
+%             \resumeItemListEnd
 
-    \resumeSubHeadingListEnd
+%     \resumeSubHeadingListEnd
 
 %-----------INTERNSHIP EXPERIENCE-----------
 \section{Internship Experience}
@@ -280,11 +278,13 @@
 
     \resumeSubheading
     {Meshy AI}
-    {China}
+    {Beijing, China}
     {Research Intern}
     {May 2026 -- Present}
     \resumeItemListStart
-        \resumeItem{Researching UV generation for 3D objects.}
+        \resumeItem{\textbf{UV Seam Generation}: Proposed a two-stage VAE + DiT method for artist-quality UV seams: a VAE encodes how an object is cut into a latent, which a geometry-conditioned DiT (on TRELLIS.2) generates and decodes into per-edge cuts.}
+        \resumeItem{\textbf{Normal Detail Generation}: Proposed a reference-image-driven method that adds high-frequency detail to low-poly meshes as normal maps, using a VAE over per-patch normal residuals and a DiT conditioned on DINOv3 features and geometry.}
+        \resumeItem{\textbf{Agentic UV Seam Generation}: Designed a seam-programming language and interpreter that let an LLM specify UV seams with selection operators (part boundaries, loops, point-to-point paths) and execute them on the mesh.}
     \resumeItemListEnd
 
     \resumeSubheading
@@ -293,28 +293,27 @@
     {Research Intern}
     {Jun. 2025 -- Aug. 2025}
     \resumeItemListStart
-        \resumeItem{Studied sparse volumetric voxel rasterization and compared it with 3D Gaussian Splatting.}
+        \resumeItem{Studied sparse voxel rasterization for rendering and benchmarked it against 3D Gaussian Splatting.}
     \resumeItemListEnd
 
     \resumeSubheading
-    {Tencent}
+    {Tencent IEG -- Morefun Studios}
     {Beijing, China}
-    {Research Intern, IEG}
+    {Research Intern}
     {Jun. 2024 -- Oct. 2024}
     \resumeItemListStart
-        \resumeItem{Developed an attention-flow-based method for regional control in continuous remeshing.}
+        \resumeItem{Proposed an attention-flow-based method for regional control in continuous remeshing; published as first author at SIGGRAPH 2025 Poster and won Third Prize (IT Track) at the 43rd Tsinghua Challenge Cup.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
 %-----------Scholarship and Membership-----------
-\section{Scholarships and Honors}
+\section{Selected Honors}
 \resumeSubHeadingListStart
-    \resumeAwardHeading{National Scholarship}{Sep. 2025}
-    \resumeAwardHeading{National Scholarship}{Sep. 2024}
-    \resumeAwardHeading{Tang Zhongying Moral Education Scholarship}{May 2024}
-    \resumeAwardHeading{Tsinghua University Comprehensive Scholarship: Friends of Tsinghua -- PetroChina Scholarship}{Sep. 2023}
-    \resumeAwardHeading{Tang Zhongying Moral Education Scholarship}{Jun. 2023}
+    \resumeAwardHeading{Outstanding Graduate of Beijing; Outstanding Graduate of Tsinghua University}{Jun. 2026}
+    \resumeAwardHeading{National Scholarship (twice)}{Sep. 2024, Sep. 2025}
+    \resumeAwardHeading{First Prize, 5th Jittor AI Challenge (Human Skeleton Generation; 1st on both leaderboards)}{2025}
+    \resumeAwardHeading{Beijing Natural Science Foundation -- Undergraduate ``Qiyan'' Research Program (Project Leader)}{May 2025}
 \resumeSubHeadingListEnd
 \vspace{12pt}
 

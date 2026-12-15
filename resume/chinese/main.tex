@@ -143,13 +143,13 @@
     {#1 \vspace{-7pt}}
   }
 }
-\renewcommand{\resumePublicationItem}[3]{%
+\renewcommand{\resumePublicationItem}[4]{%
   \item
   \parbox[t]{\linewidth}{%
-    {\small #1}\par                 % 标题
-    {\small #2}\par                 % 作者
-    {\small\textit{#3}}             % 发表地点
-  }\vspace{-1pt}%
+    {\small \textbf{#1} \hfill \textit{#3}}\par   % 标题 + 发表地点
+    {\small #2}\par                                  % 作者
+    {\small #4}%                                     % 简介
+  }\vspace{-2pt}%
 }
 
 \begin{document}
@@ -181,15 +181,13 @@
     \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
       \multicolumn{2}{l}{\textbf{清华大学，计算机科学与技术系}} \\[3pt]
       \textit{\small 博士（直博一年级）} & \textit{\small 2026年08月 - 至今} \\[3pt]
-      \textit{\small 本科} & \textit{\small 2022年09月 - 2026年} \\
-      \multicolumn{2}{l}{\textit{\small 平均绩点：3.98/4.0，累计获得104学分A即以上}} \\
-      \multicolumn{2}{l}{\textit{\small 年级排名：3/201}} \\
+      \textit{\small 本科} \quad {\small 平均绩点：3.98/4.0 \quad 年级排名：3/201 \quad 累计104学分获A及以上} & \textit{\small 2022年09月 - 2026年} \\
     \end{tabular*}\vspace{-15pt}
   \resumeSubHeadingListEnd
-\vspace{12pt}
+\vspace{2pt}
 %-----------Research Interests-----------
 \section{研究兴趣}
-\small 计算机图形学，计算机视觉，渲染技术
+\small 计算机图形学，计算机视觉，渲染技术，智能体图形学（Agentic Graphics）
 
 %-----------PUBLICATION-----------
 \section{学术成果}
@@ -197,24 +195,26 @@
 
     \resumePublicationItem
       {Gradient Domain Reconstruction for Monte Carlo PDE Solvers}
-      {\textbf{Jiaqi Wu}, Xuejun Hu, Shuang Zhao, Kun xu}
-      {ACM Transactions on Graphics(SIGGRAPH 2026)\newline
-       \textnormal{\textbf{SIGGRAPH 2026 Best Paper Honorable Mention}}}
+      {\textbf{Jiaqi Wu}, Xuejun Hu, Shuang Zhao, Kun Xu \hfill \textbf{Best Paper Honorable Mention}}
+      {ACM TOG (SIGGRAPH 2026)}
+      {为无网格蒙特卡洛泊松求解引入梯度域估计与重建}
     \resumePublicationItem
       {Generalized Spherical Harmonics Products using Spherical Grids}
-      {Di An, \textbf{Jiaqi Wu}, Bowen Xu, Lingqi Yan, Kun xu}
-      {ACM Transactions on Graphics(SIGGRAPH 2026)}
+      {Di An, \textbf{Jiaqi Wu}, Bowen Xu, Lingqi Yan, Kun Xu}
+      {ACM TOG (SIGGRAPH 2026)}
+      {基于球面网格、支持任意输入阶数的球谐乘积计算}
     \resumePublicationItem
       {Adding Regional Control for Continuous Remeshing via Attention Flows}
-      {\textbf{Jiaqi Wu}, Kun xu}
+      {\textbf{Jiaqi Wu}, Kun Xu}
       {SIGGRAPH 2025 Poster}
+      {基于注意力流的连续重网格化区域控制}
     \resumePublicationItem
       {SkinRig: Skinning-Prior-Guided Skeleton Binding for Human Meshes}
-      {\textbf{Jiaqi Wu}*, Wanxi Dong*, Yixin Jin, Kun xu}
+      {\textbf{Jiaqi Wu}*, Wanxi Dong*, Yixin Jin, Kun Xu}
       {CVM 2026 Short Communication}
-      %  {Spherical Harmonics Products using Spherical Grids}
-      % {\textbf{Jiaqi Wu}, Kun xu}
-      % {SIGGRAPH 2025 Poster}
+      {以预测的蒙皮权重为先验引导骨骼绑定}
+    \item {\small \textbf{专利：}计算机图形学相关专利3则。}
+
   \resumePublicationListEnd
 
 % %-----------RESEARCH EXPERIENCE-----------
@@ -267,11 +267,13 @@
 \resumeSubHeadingListStart
     \resumeSubheading
     {Meshy AI}
-    {中国}
+    {北京，中国}
     {研究实习生}
     {2026年05月 - 至今}
     \resumeItemListStart
-        \resumeItem{研究3D物体的UV生成方法。}
+        \resumeItem{\textbf{UV切缝生成}：提出基于VAE与DiT的两阶段方法，为网格自动生成接近美术师水平的UV切缝。VAE将整件物体的切分方式压缩为潜变量，几何条件DiT（基于TRELLIS.2）生成潜变量并解码为逐边切分结果。}
+        \resumeItem{\textbf{法线细节生成}：提出参考图驱动的法线细节生成方法，为低模补全高频表面细节。VAE按表面面片编码高低模法线残差，DiT以DINOv3图像特征与几何为条件生成潜变量。}
+        \resumeItem{\textbf{Agent式UV切缝生成}：设计切缝程序语言与解释器，使大模型以部件轮廓、绕环、两点连线等选择操作描述切缝，并直接在网格上执行。}
     \resumeItemListEnd
     \resumeSubheading
     {华为}
@@ -279,27 +281,26 @@
     {实习员工}
     {2025年06月 - 2025年08月}
     \resumeItemListStart
-        \resumeItem{研究稀疏体视素光栅化以及与3d Gauss的对比}
+        \resumeItem{研究稀疏体素光栅化渲染方法，并与3D Gaussian Splatting进行对比分析。}
     \resumeItemListEnd
     \resumeSubheading
-    {腾讯}
+    {腾讯IEG魔方工作室群}
     {北京，中国}
-    {IEG 实习员工}
+    {实习员工}
     {2024年06月 - 2024年10月}
     \resumeItemListStart
-        \resumeItem{开发基于注意力流的连续重网格化区域控制方法}
+        \resumeItem{提出基于注意力流的连续重网格化区域控制方法，以第一作者发表于SIGGRAPH 2025 Poster，获第43届清华大学挑战杯信息技术赛道三等奖。}
     \resumeItemListEnd
 \resumeSubHeadingListEnd
 
 
 %-----------Scholarship and Membership-----------
-\section{奖学金与荣誉}
+\section{主要荣誉}
 \resumeSubHeadingListStart
-    \resumeAwardHeading{国家奖学金}{2025年09月}
-    \resumeAwardHeading{国家奖学金}{2024年09月}
-    \resumeAwardHeading{唐仲英德育奖学金}{2024年05月}
-    \resumeAwardHeading{清华大学综合奖学金：清华之友——中国石油奖学金}{2023年09月}
-    \resumeAwardHeading{唐仲英德育奖学金}{2023年06月}
+    \resumeAwardHeading{北京市优秀毕业生、清华大学优秀毕业生}{2026年06月}
+    \resumeAwardHeading{国家奖学金（两次）}{2024年09月、2025年09月}
+    \resumeAwardHeading{第五届计图人工智能挑战赛一等奖（人体骨骼生成赛题，A榜、B榜双第一）}{2025年}
+    \resumeAwardHeading{北京市自然科学基金本科生“启研”计划（项目负责人）}{2025年05月}
 \resumeSubHeadingListEnd
 \vspace{12pt}
 % %-----------Academic Activities-----------
